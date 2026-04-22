@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Usuarios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Sistema de Gestión de Usuarios</h1>
+
+    <div class="card">
+        <h2>Consultar usuarios</h2>
+        <input type="text" id="nombre" placeholder="Nombre del usuario">
+        <button onclick="buscarUsuario()">Buscar</button>
+        <pre id="resultado"></pre>
+    </div>
+
+    <div class="card">
+        <h2>Búsqueda general</h2>
+        <input type="text" id="busqueda" placeholder="Buscar contenido">
+        <button onclick="buscarTexto()">Buscar</button>
+        <div id="resultadoBusqueda"></div>
+    </div>
+
+    <div class="card">
+        <h2>Configuración del sistema</h2>
+        <button onclick="verConfig()">Mostrar</button>
+        <pre id="config"></pre>
+    </div>
+
+    <div class="card">
+        <h2>Consola del sistema</h2>
+        <input type="text" id="cmd" placeholder="Escribe comando">
+        <button onclick="runCommand()">Ejecutar</button>
+        <pre id="cmdResult"></pre>
+    </div>
+</div>
+
+<script>
+function buscarUsuario() {
+    const nombre = document.getElementById('nombre').value;
+
+    fetch(`/usuarios?nombre=${nombre}`)
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById('resultado').textContent = data;
+        });
+}
+
+function buscarTexto() {
+    const q = document.getElementById('busqueda').value;
+
+    fetch(`/buscar?q=${q}`)
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById('resultadoBusqueda').innerHTML = data;
+        });
+}
+
+function verConfig() {
+    fetch('/config')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('config').textContent = JSON.stringify(data, null, 2);
+        });
+}
+
+function runCommand() {
+    const cmd = document.getElementById('cmd').value;
+
+    fetch(`/run?cmd=${cmd}`)
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById('cmdResult').textContent = data;
+        });
+}
+</script>
+
+</body>
+</html>
